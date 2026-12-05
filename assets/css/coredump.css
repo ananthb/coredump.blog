@@ -1,0 +1,133 @@
+/* coredump.blog site-specific styling */
+
+#site-nav #site-logo {
+  display: inline-flex;
+  align-items: center;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+#site-nav #site-logo img {
+  height: 6rem;
+  width: auto;
+  transition: filter 220ms ease, transform 220ms ease;
+}
+
+@media (max-width: 640px) {
+  #site-nav #site-logo img {
+    height: 4.25rem;
+  }
+}
+
+/* Synth Light (Trapper Keeper / 80s Memphis) logo badge */
+html[data-theme="synth"] #site-nav #site-logo,
+html[data-theme="synth-light"] #site-nav #site-logo {
+  padding: 0.45rem 0.65rem;
+  background: linear-gradient(135deg, #fffdf5 0%, #f6efff 100%);
+  border: 2.5px solid #1a0933;
+  border-radius: 6px;
+  box-shadow: 5px 5px 0 #ff1e8e;
+}
+
+html[data-theme="synth"] #site-nav #site-logo:hover,
+html[data-theme="synth-light"] #site-nav #site-logo:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 #00b8a9;
+}
+
+html[data-theme="synth"] #site-nav #site-logo img,
+html[data-theme="synth-light"] #site-nav #site-logo img {
+  filter: drop-shadow(3px 3px 0 #1a0933);
+}
+
+/* Synth Dark (Outrun) electric cyan + hot magenta neon logo aura */
+@keyframes coredump-neon-pulse {
+  from {
+    filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.9))
+      drop-shadow(0 0 10px rgba(0, 240, 255, 0.85))
+      drop-shadow(0 0 22px rgba(255, 42, 133, 0.65));
+  }
+  to {
+    filter: drop-shadow(0 0 4px rgba(255, 255, 255, 1))
+      drop-shadow(0 0 16px rgba(0, 240, 255, 1))
+      drop-shadow(0 0 32px rgba(255, 42, 133, 0.9));
+  }
+}
+
+html[data-theme="synth-dark"] #site-nav #site-logo {
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+html[data-theme="synth-dark"] #site-nav #site-logo:hover {
+  transform: scale(1.03);
+  box-shadow: none;
+}
+
+html[data-theme="synth-dark"] #site-nav #site-logo img {
+  filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.9))
+    drop-shadow(0 0 10px rgba(0, 240, 255, 0.85))
+    drop-shadow(0 0 22px rgba(255, 42, 133, 0.65));
+}
+
+html[data-theme="synth-dark"] #site-nav #site-logo:hover img {
+  animation: coredump-neon-pulse 1.6s ease-in-out infinite alternate;
+}
+
+@media (prefers-color-scheme: dark) {
+  html[data-theme="synth"] #site-nav #site-logo {
+    padding: 0;
+    background: none;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  html[data-theme="synth"] #site-nav #site-logo:hover {
+    transform: scale(1.03);
+    box-shadow: none;
+  }
+
+  html[data-theme="synth"] #site-nav #site-logo img {
+    filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.9))
+      drop-shadow(0 0 10px rgba(0, 240, 255, 0.85))
+      drop-shadow(0 0 22px rgba(255, 42, 133, 0.65));
+  }
+
+  html[data-theme="synth"] #site-nav #site-logo:hover img {
+    animation: coredump-neon-pulse 1.6s ease-in-out infinite alternate;
+  }
+}
+
+/* Homepage hero intro card (compact so Featured VHS cards stay above the fold) */
+html[data-theme^="synth"] main.container > article:not(:has(> header)) {
+  max-width: none;
+  margin-block: 0.5rem 1.75rem;
+  padding: 1.05rem 1.4rem;
+}
+
+html[data-theme^="synth"] main.container > article:not(:has(> header)) main > :first-child {
+  margin-block-start: 0;
+}
+
+html[data-theme^="synth"] main.container > article:not(:has(> header)) main > :last-child {
+  margin-block-end: 0;
+}
+
+html[data-theme^="synth"] main.container > article:not(:has(> header)) p {
+  margin-block: 0.35rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #site-nav #site-logo,
+  #site-nav #site-logo img {
+    transition: none;
+  }
+
+  html[data-theme="synth-dark"] #site-nav #site-logo:hover img,
+  html[data-theme="synth"] #site-nav #site-logo:hover img {
+    animation: none;
+  }
+}
