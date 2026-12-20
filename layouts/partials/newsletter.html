@@ -7,11 +7,10 @@
   </div>
   <form
     class="newsletter-form"
-    action="https://listmonk.calculon.tech/subscription/form"
+    action="https://listmonk.calculon.tech/api/site-subscription"
     method="post"
+    data-site-signup
   >
-    <input type="hidden" name="l" value="e2a47938-60d8-079a-9a97-ca9a31a1a280" />
-    <input type="hidden" name="nonce" value="" />
     <div class="newsletter-fields">
       <label class="newsletter-label" for="newsletter-email">Email address</label>
       <div class="newsletter-control">
@@ -23,8 +22,12 @@
           placeholder="you@example.com"
           required
         />
-        <button type="submit" class="newsletter-submit">Subscribe</button>
+        <button type="submit" disabled class="newsletter-submit">Subscribe</button>
       </div>
     </div>
+    <div class="newsletter-feedback" data-signup-challenge></div>
+    <p class="newsletter-feedback" data-signup-status role="status" aria-live="polite"></p>
+    <noscript><p class="newsletter-feedback">Enable JavaScript to subscribe.</p></noscript>
   </form>
+  <script defer src="https://listmonk.calculon.tech/site-signup.js"></script>
 </section>
