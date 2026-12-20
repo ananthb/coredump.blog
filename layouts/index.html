@@ -24,6 +24,8 @@
       </section>
     {{ end }}
 
+    {{ partial "newsletter.html" . }}
+
     {{ $recent := first 10 (where .Site.RegularPages "Type" "in" .Site.Params.mainSections).ByDate.Reverse }}
     {{- if gt (len $recent) 0 }}
       <section>
@@ -35,8 +37,5 @@
         </ul>
       </section>
     {{ end }}
-
-    {{/* Mailing list signup — site-local CTA posting to listmonk */}}
-    {{ partial "newsletter.html" . }}
   </main>
 {{ end }}
