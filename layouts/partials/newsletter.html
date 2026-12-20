@@ -1,0 +1,31 @@
+<section class="newsletter-box" aria-labelledby="newsletter-heading">
+  <div class="newsletter-copy">
+    <h2 id="newsletter-heading">Join the Coredump list</h2>
+    <p>
+      New field notes on systems, networking, Go, Nix, and hardware tinkering —
+      straight to your inbox. No spam, unsubscribe anytime.
+    </p>
+  </div>
+  <form
+    class="newsletter-form"
+    action="https://listmonk.calculon.tech/subscription/form"
+    method="post"
+  >
+    <input type="hidden" name="l" value="e2a47938-60d8-079a-9a97-ca9a31a1a280" />
+    <input type="hidden" name="nonce" value="" />
+    <div class="newsletter-fields">
+      <label class="newsletter-label" for="newsletter-email">Email address</label>
+      <div class="newsletter-control">
+        <input
+          id="newsletter-email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          placeholder="you@example.com"
+          required
+        />
+        <button type="submit" class="newsletter-submit">Subscribe</button>
+      </div>
+    </div>
+  </form>
+</section>

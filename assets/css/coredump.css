@@ -131,3 +131,209 @@ html[data-theme^="synth"] main.container > article:not(:has(> header)) p {
     animation: none;
   }
 }
+
+/* ============================================================
+   Mailing list signup CTA (.newsletter-box)
+   Site-local, scoped to the synth theme. Matches the VHS
+   post-card + synth-btn look via the --synth-* tokens so it
+   follows light/dark automatically.
+   ============================================================ */
+
+html[data-theme^="synth"] .newsletter-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.25rem 1.75rem;
+  margin-block: 0.5rem 2rem;
+  padding: 1.75rem clamp(1.25rem, 4vw, 2rem);
+  background: var(--synth-surface);
+  border: var(--synth-border-width) solid var(--synth-border-color);
+  border-radius: var(--synth-radius);
+  box-shadow: var(--synth-card-shadow);
+  overflow: hidden;
+}
+
+/* Tri-color VHS label stripe across the top */
+html[data-theme^="synth"] .newsletter-box::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 7px;
+}
+
+html[data-theme="synth"] .newsletter-box::before,
+html[data-theme="synth-light"] .newsletter-box::before {
+  background: linear-gradient(
+    90deg,
+    #ff1e8e 0% 33.3%,
+    #ffde00 33.3% 66.6%,
+    #00b8a9 66.6% 100%
+  );
+  border-bottom: 2px solid #1a0933;
+}
+
+html[data-theme="synth-dark"] .newsletter-box::before {
+  background: linear-gradient(
+    90deg,
+    #ff2a85 0%,
+    #b967ff 38%,
+    #00f0ff 72%,
+    #ffe600 100%
+  );
+  box-shadow: 0 0 12px rgba(255, 42, 133, 0.65);
+}
+
+@media (prefers-color-scheme: dark) {
+  html[data-theme="synth"] .newsletter-box::before {
+    background: linear-gradient(
+      90deg,
+      #ff2a85 0%,
+      #b967ff 38%,
+      #00f0ff 72%,
+      #ffe600 100%
+    );
+    box-shadow: 0 0 12px rgba(255, 42, 133, 0.65);
+  }
+}
+
+html[data-theme^="synth"] .newsletter-copy {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+
+html[data-theme^="synth"] .newsletter-copy h2 {
+  margin-block: 0 0.35rem;
+  font-family: var(--synth-font-display);
+  font-size: 1.15rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+html[data-theme^="synth"] .newsletter-copy p {
+  margin-block: 0;
+  color: var(--synth-muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+html[data-theme^="synth"] .newsletter-form {
+  flex: 1 1 16rem;
+  min-width: 0;
+  margin-block: 0;
+}
+
+html[data-theme^="synth"] .newsletter-label {
+  display: block;
+  margin-block: 0 0.4rem;
+  font-family: var(--pico-font-family-monospace);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--synth-text);
+}
+
+html[data-theme^="synth"] .newsletter-control {
+  display: flex;
+  align-items: stretch;
+  gap: 0.6rem;
+}
+
+html[data-theme^="synth"] .newsletter-control input[type="email"] {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: auto;
+  height: auto;
+  margin-block: 0;
+  padding: 0.6rem 0.8rem;
+  font-family: var(--pico-font-family);
+  font-size: 1rem;
+  color: var(--synth-text);
+  background: var(--synth-surface-alt);
+  border: var(--synth-border-width) solid var(--synth-border-color);
+  border-radius: 4px;
+}
+
+html[data-theme^="synth"] .newsletter-control input[type="email"]::placeholder {
+  color: var(--synth-muted);
+  opacity: 0.8;
+}
+
+html[data-theme^="synth"] .newsletter-control input[type="email"]:focus-visible {
+  outline: 2px solid var(--synth-pink);
+  outline-offset: 2px;
+}
+
+html[data-theme^="synth"] .newsletter-submit {
+  flex-shrink: 0;
+  width: auto;
+  margin-block: 0;
+  padding: 0.6rem 1.1rem;
+  font-family: var(--synth-font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  background: var(--synth-btn-bg);
+  color: var(--synth-btn-color);
+  border: var(--synth-border-width) solid var(--synth-border-color);
+  border-radius: 4px;
+  box-shadow: var(--synth-btn-shadow);
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease,
+    background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+html[data-theme^="synth"] .newsletter-submit:focus-visible {
+  outline: 2px solid var(--synth-pink);
+  outline-offset: 2px;
+}
+
+html[data-theme="synth"] .newsletter-submit:hover,
+html[data-theme="synth-light"] .newsletter-submit:hover {
+  background: var(--synth-yellow);
+  color: #1a0933;
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 #ff1e8e;
+}
+
+html[data-theme="synth-dark"] .newsletter-submit:hover {
+  background: var(--synth-btn-active-bg);
+  color: #ffe600;
+  border-color: #00f0ff;
+  box-shadow: 0 0 14px rgba(0, 240, 255, 0.55);
+}
+
+@media (prefers-color-scheme: dark) {
+  html[data-theme="synth"] .newsletter-submit:hover {
+    background: var(--synth-btn-active-bg);
+    color: #ffe600;
+    border-color: #00f0ff;
+    box-shadow: 0 0 14px rgba(0, 240, 255, 0.55);
+  }
+}
+
+/* Stack the CTA on narrow screens */
+@media (max-width: 640px) {
+  html[data-theme^="synth"] .newsletter-box {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  html[data-theme^="synth"] .newsletter-control {
+    flex-direction: column;
+  }
+
+  html[data-theme^="synth"] .newsletter-submit {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme^="synth"] .newsletter-submit {
+    transition: none;
+  }
+}
